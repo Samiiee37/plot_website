@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Voltage vs Current Plot</title>
+  </head>
+  <body>
+    <h2>Enter Voltage and Current Readings</h2>
+
+    <form method="post">
+      <div id="rows">
+        <div>
+          Voltage: <input type="number" step="any" name="voltage" /> Current:
+          <input type="number" step="any" name="current" />
+        </div>
+      </div>
+
+      <button type="button" onclick="addRow()">Add Reading</button>
+      <button type="submit">Generate Graph</button>
+    </form>
+
+    <script>
+      function addRow() {
+        const div = document.createElement("div");
+        div.innerHTML = `
+        Voltage: <input type="number" step="any" name="voltage">
+        Current: <input type="number" step="any" name="current">
+    `;
+        document.getElementById("rows").appendChild(div);
+      }
+    </script>
+
+    {% if graph %}
+    <h3>Resulting Graph</h3>
+    <img src="data:image/png;base64,{{ graph }}" />
+    {% endif %}
+  </body>
+</html>
